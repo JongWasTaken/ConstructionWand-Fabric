@@ -44,7 +44,7 @@ public class ScreenWand extends Screen {
         this.createButton(1, 1, this.wandOptions.match);
         this.createButton(1, 2, this.wandOptions.random);
         int w = this.font.width(this.wand.getHoverName());
-        this.addRenderableOnly(new StringWidget((this.width / 2) - (w / 2), this.getY(0) - 40, w, 20, this.wand.getHoverName(), this.font));
+        this.addRenderableWidget(new StringWidget((this.width / 2) - (w / 2), this.getY(0) - 40, w, 20, this.wand.getHoverName(), this.font));
         Component t = Component.translatable("gui.constructionwand.settings_button");
         Button button = Button.builder(t, (_) -> {
                     this.onClose();

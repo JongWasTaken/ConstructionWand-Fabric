@@ -3,6 +3,7 @@ package dev.smto.constructionwand.api;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
@@ -17,5 +18,5 @@ public record WandConfigEntry(boolean upgradeable, int durability, int range, in
             ).apply(i, WandConfigEntry::new)
     );
 
-    public static StreamCodec<ByteBuf, WandConfigEntry> PACKET_CODEC = ByteBufCodecs.fromCodec(WandConfigEntry.CODEC);
+    public static StreamCodec<ByteBuf, WandConfigEntry> PACKET_CODEC = ByteBufCodecs.fromCodec(WandConfigEntry.CODEC, NbtAccounter::defaultQuota);
 }

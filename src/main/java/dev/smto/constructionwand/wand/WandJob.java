@@ -17,7 +17,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.Nullable;
@@ -147,8 +147,10 @@ public class WandJob {
 
         // Play place sound
         if (!this.placeSnapshots.isEmpty()) {
-            SoundType sound = this.placeSnapshots.getFirst().getBlockState().getSoundType();
-            this.world.playSound(null, this.player.blockPosition(), sound.getPlaceSound(), SoundSource.BLOCKS, sound.volume, sound.pitch);
+            BlockSoundSet sound = this.placeSnapshots.getFirst().getBlockState().getSounds(this.world);
+            sound.placeSound().ifPresent(placeSound ->
+                    this.world.playSound(null, this.player.blockPosition(), placeSound.value(), SoundSource.BLOCKS, sound.volume(), sound.pitch())
+            );
 
             // Add to job history for undo
             UndoHistory.add(this.player, this.world, this.placeSnapshots);

@@ -67,7 +67,7 @@ public class ScreenSettings extends Screen {
     private void createText(String key, int yOffset) {
         Component t = Component.translatable(key);
         int w = this.font.width(t);
-        this.addRenderableOnly(new StringWidget((this.width / 2) - (w / 2), this.getY(0) + yOffset, w, 20, t, this.font));
+        this.addRenderableWidget(new StringWidget((this.width / 2) - (w / 2), this.getY(0) + yOffset, w, 20, t, this.font));
     }
 
     private void createBooleanOption(int cy, MutableComponent label, MutableComponent buttonTooltip, String fieldKey) {
