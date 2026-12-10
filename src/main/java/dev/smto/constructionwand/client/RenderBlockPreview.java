@@ -2,7 +2,7 @@ package dev.smto.constructionwand.client;
 
 import dev.smto.constructionwand.basics.WandUtil;
 import dev.smto.constructionwand.wand.WandJob;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -21,7 +21,7 @@ public class RenderBlockPreview {
     private static WandJob wandJob;
     public static Set<BlockPos> undoBlocks;
 
-    public static boolean renderBlockHighlight(LevelRenderContext context, BlockOutlineRenderState outlineRenderState) {
+    public static boolean renderBlockHighlight(LevelSubmitContext context, BlockOutlineRenderState outlineRenderState) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) return true;
         HitResult hitResult;
